@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Departures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12161b;--panel:#0a0c0f;--cell:#1b2026;--ink:#f4f1e8;--amber:#ffc23d;--green:#5be08a;--red:#ff6b5a;--muted:#8b949e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1f2a33,var(--bg));color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 14px;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:860px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+h1{margin:0;font:800 clamp(28px,5vw,40px)/1.05 Manrope,sans-serif;letter-spacing:-.02em}
+h1 span{color:var(--amber)}
+.clock{font:700 15px 'Space Mono',monospace;color:var(--muted)}
+.board{background:var(--panel);border-radius:16px;padding:14px;box-shadow:0 20px 60px rgb(0 0 0/.45),inset 0 0 0 1px #262c33}
+.head,.row{display:grid;grid-template-columns:var(--cols);gap:clamp(8px,2vw,14px);align-items:center}
+.board{--cols:auto minmax(0,1fr) auto}
+/*h*/.head{font:700 12px 'Space Mono',monospace;color:var(--muted);padding:0 4px 8px}
+.head span:last-child{text-align:right}
+.row{padding:6px 4px;border-top:1px solid #1f252c}
+.flap{display:flex;gap:3px;flex-wrap:nowrap}
+.dest{overflow:hidden}
+.c{flex:none;width:1.25em;height:1.7em;display:grid;place-items:center;background:var(--cell);border-radius:3px;font:700 clamp(12px,2.6vw,18px)/1 'Space Mono',monospace;position:relative;color:var(--ink)}
+.c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0006}
+.status .c{color:var(--amber)}
+.status.ok .c{color:var(--green)}
+.status.no .c{color:var(--red)}
+.note{margin:18px 4px 0;color:var(--muted);font-size:15px;max-width:60ch}
+.note b{color:var(--ink);font-weight:600}
+@media(max-width:560px){.board{--cols:minmax(0,1fr) auto;padding:12px 10px}.fl{display:none}.flap{gap:2px}.c{width:1.15em;font-size:11px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1>Departures<span>.</span></h1><div class="clock" id="clock"></div></div>
+  <div class="board" role="img" aria-label="A departures board with every destination marked classified">
+    <div class="head"><span class="fl">FLT</span><span>DESTINATION</span><span>STATUS</span></div>
+    <div id="rows"></div>
+  </div>
+  <p class="note">Nothing to browse here. <b>If you're on the trip, someone sent you a link.</b></p>
+</main>
+<script>
+{
+const DEST=['CLASSIFIED','SOMEWHERE NICE','NOT TELLING','OUT OF OFFICE','ASK ETHAN','???','THE GOOD PLACE','FAR FROM EMAIL','NICE TRY','SNACKS FIRST'];
+const STAT=[['BOARDING','ok'],['INVITE ONLY',''],['DELAYED','no'],['ON TIME','ok'],['NEED A LINK',''],['GATE CLOSED','no']];
+const N=6,narrow=matchMedia('(max-width:560px)').matches,DW=narrow?11:14,SW=11,AL=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789?';
+const rows=document.getElementById('rows');
+const pad=(s,w)=>(s+' '.repeat(w)).slice(0,w);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const flt=()=>pick(['EH','HZ','YYC','LOL'])+Math.floor(10+Math.random()*890);
+const mk=w=>Array.from({length:w},()=>'<span class="c"> </span>').join('');
+rows.innerHTML=Array.from({length:N},()=>`<div class="row"><div class="flap fl">${mk(5)}</div><div class="flap dest">${mk(DW)}</div><div class="flap status">${mk(SW)}</div></div>`).join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flip=(el,text)=>{const cells=[...el.children],t=pad(text,cells.length);
+ cells.forEach((c,i)=>{const target=t[i];if(reduce){c.textContent=target;return}
+  let n=4+Math.floor(Math.random()*8)+i;const tick=()=>{if(n--<=0){c.textContent=target;return}c.textContent=AL[Math.floor(Math.random()*AL.length)];setTimeout(tick,45)};tick()})};
+const setRow=(r,i)=>{const [s,cls]=pick(STAT);
+ flip(r.querySelector('.fl'),pad(flt(),5));
+ flip(r.querySelector('.dest'),i===0?'CLASSIFIED':pick(DEST.filter(d=>d.length<=DW)));
+ const st=r.querySelector('.status');st.className='flap status '+cls;flip(st,s)};
+const all=[...rows.children];all.forEach(setRow);
+const hd=document.querySelector('.head .fl'),fl=rows.querySelector('.fl');const fit=()=>{if(hd&&fl.offsetWidth)hd.style.width=fl.offsetWidth+'px'};fit();addEventListener('resize',fit);
+if(!reduce)setInterval(()=>{const i=1+Math.floor(Math.random()*(N-1));setRow(all[i],i)},2600);
+const clock=document.getElementById('clock');
+const tickClock=()=>{clock.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})};tickClock();setInterval(tickClock,15000);
+}
+</script>
+</body>
+</html>
