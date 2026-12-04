@@ -3,7 +3,7 @@
 
 Usage: python3 build_guide.py trip.json [out.html]
 
-out.html defaults to the trip's "file" field (e.g. 202707-banff.html) in the
+out.html defaults to the trip's "file" field in the
 current folder. Runs check_guide.py first and stops on errors.
 """
 import json, os, subprocess, sys, html
