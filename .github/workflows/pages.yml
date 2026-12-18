@@ -18,9 +18,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # Quartz reads git history for note dates
+      # actions/checkout can't fetch SHA-256 repos (like this one); plain git clone detects the format.
+      # Full history so Quartz can date notes from git.
+      - name: Checkout
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --quiet "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git checkout --quiet "$GITHUB_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version-file: bucketlist/.node-version
