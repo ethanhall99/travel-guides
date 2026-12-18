@@ -3,13 +3,15 @@ title: "Canadian Rockies"
 description: "Banff, Jasper, and the Icefields Parkway between them"
 continent: North America
 country: Canada
-type: nature
+type: trip
+stops:
+  - "Banff National Park"
+  - "Jasper National Park"
 tags:
   - north-america
   - canada
   - nature
-  - canadian-rockies
-  - experience/canadian-rockies
+  - trip
 ---
 
 ## Context

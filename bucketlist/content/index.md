@@ -13,16 +13,12 @@ Places we want to go, researched one at a time. Browse by continent in the explo
 - [[Oceania/index|Oceania]]
 - [[South America/index|South America]]
 
-## Multi-stop experiences
+## Multi-stop trips
 
-- [[tags/experience/african-safari|African Safari]]
-- [[tags/experience/alaska-parks-and-fjords|Alaska Parks & Fjords]]
-- [[tags/experience/canadian-rockies|Canadian Rockies]]
-- [[tags/experience/northern-california-loop|Northern California Loop]]
-- [[tags/experience/savannah-and-tybee-island|Savannah & Tybee Island]]
+Big trips get one note each, with a section per stop. They're all under the [[tags/trip|trip]] tag.
 
 ## Also here
 
-- [[Trips/Europe Christmas 2025|Past trip: Europe Christmas 2025]]
+- [[Past Trips/Europe Christmas 2025|Past trip: Europe Christmas 2025]]
 - [[Tips/ORD|O'Hare tips]]
 - [[inbox|Inbox]]: every idea sent in, newest last
