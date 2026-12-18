@@ -7,11 +7,14 @@ description: Turn a raw travel idea (a place, an event, a trip, a rough descript
 
 Input: the user's idea, as typed or dictated. Output: a list of notes to create, plus duplicate flags. Read only: no web research, no file changes.
 
-## One idea, one note
+## Trip or scouting list
 
-Each thing the user sends becomes one note. A multi-stop trip (a safari across four countries, an Alaska road trip, a city plus a nearby beach town) is **one note** of type `trip`, with its places listed as stops. Never split a trip into a note per stop.
+The user says which one they mean:
 
-Make separate notes only when the message clearly holds unrelated ideas ("Kyoto, and separately someday Patagonia"). If it's unclear whether places are one trip or several ideas, treat them as one trip and raise it in the confirmation.
+- **Trip**: the message contains the word **"trip"** (e.g. "trip: Kenya and Tanzania safari, gorillas in Uganda", "road trip through Alaska"). The whole message becomes **one note** of type `trip`, with each place as a stop. Never split a trip into a note per stop.
+- **Scouting list**: anything else. Every place becomes **its own note** (city, nature or event), even when they're all in one country ("Norway: Bergen, Tromsø, a fjord cruise" → three notes).
+
+Don't infer a trip from the places alone. If it really looks like a trip but the word isn't there, treat it as a scouting list and ask in the confirmation ("Want these as one trip instead?").
 
 ## 1. Work out each note
 
@@ -23,8 +26,9 @@ For each note, decide:
   - city: one city, town or urban area
   - nature: one park, landscape, hike, island or outdoor region
   - event: one festival, tour, cruise, resort or one-off experience
-  - trip: two or more stops meant to be done together
-- **stops** (trips only): the specific places, in a sensible travel order, each with its country. A bare country or region ("Japan") becomes a trip with 3–5 proposed stops.
+  - trip: only when the message says "trip" (see above)
+- **stops** (trips only): the specific places, in a sensible travel order, each with its country.
+- A bare country or region with no places named ("Japan"): as a trip, propose 3–5 stops; as a scouting list, propose 3–5 specific places to scout, each its own note.
 - **continent / country**: continents are Africa, Asia, Europe, North America, Oceania, South America, Caribbean, Middle East. Follow the existing folders in `bucketlist/content/` (Turkey is under Asia, for example). Use country `Multiple` for a note that spans countries.
 - **context**: the user's reasons and interests, taken from their words.
 

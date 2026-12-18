@@ -26,10 +26,17 @@ Follow the `travel-ingest` skill on the idea to get the note list, corrections a
 Reply with a short plan and end your turn. Do not research until the user answers:
 
 > Here's what I'm thinking:
-> **Japan Spring Trip** · trip · Asia / Japan · "cherry blossoms, temples, food"
+> **Trip** (1 note): **Japan Spring Trip** · Asia / Japan · "cherry blossoms, temples, food"
 > Stops: Tokyo → Kyoto → Kumano Kodo
 >
 > Heard "Kyoto" from "key auto". **Tokyo** already has its own note: link to it from the trip, or research it again here?
+
+or, for a scouting list:
+
+> **Scouting list** (3 notes), Europe / Norway:
+> - **Bergen** · city
+> - **Tromsø** · city · northern lights
+> - **Geirangerfjord cruise** · event
 >
 > Good to go?
 
