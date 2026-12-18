@@ -24,7 +24,7 @@ Turns a trip spreadsheet or description into one self-contained HTML page in thi
 3. **Research.** Hikes: AllTrails URL, miles, elevation gain and difficulty (search with `alltrails.com` as the only domain; direct fetches are blocked). Order each day's stops so nobody backtracks. Hotel prices only from the hotel's own booking site, in USD; if a site shows a human check, skip it and say so.
 4. **Write the JSON**, run `sky.py`, then `build_guide.py`.
 5. **Preview** and look at the screenshots, phone first.
-6. **Deliver.** Put the page in the repo root as `YYYYMM-place.html` (branch and PR unless told otherwise) and give the link: `https://ethanhall99.github.io/travel-guides/<file>`. Never link guides from `index.html` or from each other; they are shared only by link.
+6. **Deliver.** Put the page in the repo root as `YYYYMM-place.html` (branch and PR unless told otherwise) and give the link: `https://ethanhall99.github.io/travel-guides/<file>`. Never link guides from `index.html` or from each other; they are shared only by link. The bucket list's Guides tab lists every `YYYYMM-place.html` in the root automatically (title from `<title>`), so nothing else needs updating. Never rename or move a published guide; its link has been shared.
 
 ## Style
 

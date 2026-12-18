@@ -38,7 +38,8 @@
   }
 
   #bucket-tab-continent:checked ~ .bucket-panel-continent,
-  #bucket-tab-trip:checked ~ .bucket-panel-trip {
+  #bucket-tab-trip:checked ~ .bucket-panel-trip,
+  #bucket-tab-guides:checked ~ .bucket-panel-guides {
     display: block;
   }
 
@@ -51,7 +52,8 @@
     }
   }
 
-  .bucket-panel-trip > ul > li {
+  .bucket-panel-trip > ul > li,
+  .bucket-panel-guides > ul > li {
     margin-top: 0.6rem;
   }
 
