@@ -11,6 +11,7 @@ Output: the complete note as markdown, ready for `travel-organize`. This skill w
 
 ## Rules
 
+- No meta prose anywhere in the note: nothing about where the idea came from, how it was added, which skill ran, or what the note contains ("Added via /travel-process", "From the raw ideas list", "This note covers…"). Context is the user's reasons, in their words.
 - Research specific places, never the umbrella: "Bwindi", not "African Safari"; "Chiang Mai", not "Thailand".
 - A trip is researched as one thing and returned as one note: the route and logistics between stops, one timing that works for all of them, then a section per stop. Don't return separate notes per stop.
 - Use the template for the note's type in [references/templates.md](references/templates.md), including its frontmatter.

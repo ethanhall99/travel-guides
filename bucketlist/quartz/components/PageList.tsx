@@ -81,7 +81,7 @@ export const PageList: QuartzComponent = ({ fileData, allFiles, limit, sort }: P
               <div class="desc">
                 <h3>
                   <a href={resolveRelative(fileData.slug!, page.slug!)} class="internal">
-                    {isFolderPath(page.slug ?? "") ? `${title(page)}/` : title(page)}
+                    {title(page)}
                   </a>
                 </h3>
                 {description && <p class="bucket-item-desc">{description}</p>}

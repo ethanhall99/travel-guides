@@ -17,7 +17,7 @@ tags:
 ---
 
 ## Context
-The Northern California cluster from the raw ideas list: Sonoma wine tours, the Russian River Valley, and the state and national parks with redwood trees.
+Sonoma wine tours, the Russian River Valley, and the state and national parks with redwood trees.
 
 ## Trip shape
 - **Route**: San Francisco → Sonoma (about 1 hour) → Russian River Valley via Healdsburg and Guerneville (20–40 minutes) → north on US-101 to Redwood National and State Parks (about 5 hours from Healdsburg) → back south along Highway 1 for the coast

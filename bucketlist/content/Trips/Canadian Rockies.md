@@ -15,7 +15,7 @@ tags:
 ---
 
 ## Context
-Canadian Rockies, specifically Banff NP and Jasper NP. Added directly via /travel-process (not on the raw ideas list). Planning 10 days in mid-July 2027, staying in 2–4 places.
+Banff and Jasper national parks. Planning 10 days in mid-July 2027, staying in 2–4 places.
 
 Hotel map: [Banff & Jasper Stays](https://claude.ai/artifact/LBEzVN4yEV9QNmJWcGCUqE)
 

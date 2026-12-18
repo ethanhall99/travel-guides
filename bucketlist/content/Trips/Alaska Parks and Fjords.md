@@ -21,7 +21,7 @@ tags:
 ---
 
 ## Context
-The Alaska cluster from the raw ideas list: national parks, fjords and tidewater glaciers, brown bears, and the remote fishing village of Pelican.
+National parks, fjords and tidewater glaciers, brown bears, and the remote fishing village of Pelican.
 
 ## Trip shape
 - **Two regions**: Southcentral, out of Anchorage by road and rail (Denali, Kenai Fjords, Wrangell-St. Elias, and Katmai by plane), and Southeast, out of Juneau with no roads between towns (Tracy Arm, Glacier Bay, Pelican). Anchorage–Juneau is about a 1½-hour flight

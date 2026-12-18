@@ -10,9 +10,6 @@ tags:
   - city
 ---
 
-## Context
-United States city on the raw ideas list
-
 ## Top neighborhoods
 - Queen Anne: Hilltop neighborhood north of downtown with tree-lined streets, historic homes, and postcard views of the Space Needle framed by Mt. Rainier
 - Fremont: Quirky, artsy area home to the Fremont Troll sculpture and Gas Works Park, a former gasification plant turned lakeside park great for picnics and watching seaplanes

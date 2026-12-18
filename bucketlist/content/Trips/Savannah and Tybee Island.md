@@ -16,7 +16,7 @@ tags:
 ---
 
 ## Context
-Savannah, GA, paired with a beach stay on Tybee Island. Added directly; it wasn't on the raw ideas list.
+Savannah, GA, paired with a beach stay on Tybee Island.
 
 ## Trip shape
 - **Route**: fly into Savannah/Hilton Head (SAV) → a few nights in the Historic District → Tybee Island, about 30 minutes east on US-80

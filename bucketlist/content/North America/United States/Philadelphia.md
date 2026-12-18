@@ -10,9 +10,6 @@ tags:
   - city
 ---
 
-## Context
-United States city on the raw ideas list
-
 ## Top neighborhoods
 - Old City: Home to the Liberty Bell, Independence Hall, Elfreth's Alley, and the Betsy Ross House — the historic heart of the city
 - Rittenhouse Square/Center City: Dense, walkable downtown core with upscale shopping, dining, and the leafy square itself
