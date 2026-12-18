@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "Edit(bucketlist/content/**)",
+      "Write(bucketlist/content/**)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git pull *)",
+      "Bash(git add bucketlist/content*)",
+      "Bash(git commit *)",
+      "Bash(git push)",
+      "Bash(git rebase --continue)",
+      "Bash(npm ci *)",
+      "Bash(npx quartz build)",
+      "Bash(find bucketlist/content *)",
+      "Bash(grep *)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)"
+    ]
+  }
+}
