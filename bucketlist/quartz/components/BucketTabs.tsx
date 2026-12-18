@@ -7,7 +7,7 @@ import style from "./styles/bucketTabs.scss"
 type Country = { name: string; slug: string; count: number }
 type Continent = { name: string; slug: string; countries: Map<string, Country>; count: number }
 
-const SKIP = new Set(["Past Trips", "Tips", "tags"])
+const SKIP = new Set(["Trips", "Tips", "tags"])
 
 export default (() => {
   const BucketTabs: QuartzComponent = ({ allFiles, fileData }: QuartzComponentProps) => {

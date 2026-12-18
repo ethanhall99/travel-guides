@@ -40,11 +40,11 @@ export const defaultContentPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer({
-      // Inbox, then continents A–Z, then Tips, then Past Trips. Runs in the browser, so it must be self-contained.
+      // Inbox, then continents A–Z, then Tips, then Trips. Runs in the browser, so it must be self-contained.
       sortFn: (a, b) => {
         // No inner named functions: the build wraps them in a helper the browser doesn't have.
-        const ra = a.slugSegment === "inbox" ? 0 : a.slugSegment === "Tips" ? 2 : a.slugSegment === "Past-Trips" ? 3 : a.isFolder ? 1 : 4
-        const rb = b.slugSegment === "inbox" ? 0 : b.slugSegment === "Tips" ? 2 : b.slugSegment === "Past-Trips" ? 3 : b.isFolder ? 1 : 4
+        const ra = a.slugSegment === "inbox" ? 0 : a.slugSegment === "Tips" ? 2 : a.slugSegment === "Trips" ? 3 : a.isFolder ? 1 : 4
+        const rb = b.slugSegment === "inbox" ? 0 : b.slugSegment === "Tips" ? 2 : b.slugSegment === "Trips" ? 3 : b.isFolder ? 1 : 4
         return (
           ra - rb ||
           a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: "base" })
@@ -75,11 +75,11 @@ export const defaultListPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer({
-      // Inbox, then continents A–Z, then Tips, then Past Trips. Runs in the browser, so it must be self-contained.
+      // Inbox, then continents A–Z, then Tips, then Trips. Runs in the browser, so it must be self-contained.
       sortFn: (a, b) => {
         // No inner named functions: the build wraps them in a helper the browser doesn't have.
-        const ra = a.slugSegment === "inbox" ? 0 : a.slugSegment === "Tips" ? 2 : a.slugSegment === "Past-Trips" ? 3 : a.isFolder ? 1 : 4
-        const rb = b.slugSegment === "inbox" ? 0 : b.slugSegment === "Tips" ? 2 : b.slugSegment === "Past-Trips" ? 3 : b.isFolder ? 1 : 4
+        const ra = a.slugSegment === "inbox" ? 0 : a.slugSegment === "Tips" ? 2 : a.slugSegment === "Trips" ? 3 : a.isFolder ? 1 : 4
+        const rb = b.slugSegment === "inbox" ? 0 : b.slugSegment === "Tips" ? 2 : b.slugSegment === "Trips" ? 3 : b.isFolder ? 1 : 4
         return (
           ra - rb ||
           a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: "base" })
