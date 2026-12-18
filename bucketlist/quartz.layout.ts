@@ -40,6 +40,7 @@ export const defaultContentPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer({
+      folderClickBehavior: "collapse", // like Obsidian: tapping a folder opens it in place
       // Inbox, continents A–Z, Tips, Trips; inside Trips, planned trips before Completed Trips. Runs in the browser, so it must be self-contained.
       sortFn: (a, b) => {
         // No inner named functions: the build wraps them in a helper the browser doesn't have.
@@ -75,6 +76,7 @@ export const defaultListPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer({
+      folderClickBehavior: "collapse", // like Obsidian: tapping a folder opens it in place
       // Inbox, continents A–Z, Tips, Trips; inside Trips, planned trips before Completed Trips. Runs in the browser, so it must be self-contained.
       sortFn: (a, b) => {
         // No inner named functions: the build wraps them in a helper the browser doesn't have.
