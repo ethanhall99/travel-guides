@@ -10,4 +10,4 @@ Published at https://ethanhall99.github.io/travel-guides/ by `.github/workflows/
   - Preview locally: `cd bucketlist && npx quartz build --serve`.
 - `scripts/`: Mac launchers that start a Remote Control session in this repo. Not published.
 
-New bucket-list ideas go through the `travel-process` skill (`/travel-process <idea>`), which commits and pushes straight to `main`.
+New bucket-list ideas go through `/travel-process <idea>`, which chains `travel-ingest` → (confirm with the user) → `travel-research` per item → `travel-organize`, then commits and pushes straight to `main`. Each piece can also be run on its own; only `travel-process` commits.

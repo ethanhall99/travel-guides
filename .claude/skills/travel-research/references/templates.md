@@ -1,6 +1,6 @@
 # Note templates
 
-Every note has this frontmatter. Quartz shows `title` as the page heading, so the body has no `# Title` line.
+Every note has this frontmatter (filled from the item `travel-ingest` produced). Quartz shows `title` as the page heading, so the body has no `# Title` line.
 
 ```yaml
 ---
