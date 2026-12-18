@@ -10,3 +10,21 @@ a.internal:not(.tag-link) {
 footer {
   display: none;
 }
+
+@media all and (max-width: 800px) {
+  // iPhone Safari can stop painting a sticky bar mid-scroll until it's tapped.
+  // Giving the bar its own compositing layer keeps it drawn.
+  .page > #quartz-body .sidebar.left:has(.explorer) {
+    top: 0;
+    z-index: 10;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    will-change: transform;
+  }
+
+  // Keep "Bucket List" on one line so the bar stays short.
+  .page-title {
+    font-size: 1.5rem;
+    white-space: nowrap;
+  }
+}
