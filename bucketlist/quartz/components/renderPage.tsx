@@ -23,6 +23,9 @@ interface RenderComponents {
 }
 
 const headerRegex = new RegExp(/h[1-6]/)
+// Bucket list: a per-build version on the CSS/JS bundles so browsers never pair new pages with
+// a cached old stylesheet (GitHub Pages caches these files for 10 minutes).
+const BUILD_VERSION = Date.now().toString(36)
 export function pageResources(
   baseDir: FullSlug | RelativeURL,
   staticResources: StaticResources,
@@ -33,13 +36,13 @@ export function pageResources(
   const resources: StaticResources = {
     css: [
       {
-        content: joinSegments(baseDir, "index.css"),
+        content: joinSegments(baseDir, "index.css") + "?v=" + BUILD_VERSION,
       },
       ...staticResources.css,
     ],
     js: [
       {
-        src: joinSegments(baseDir, "prescript.js"),
+        src: joinSegments(baseDir, "prescript.js") + "?v=" + BUILD_VERSION,
         loadTime: "beforeDOMReady",
         contentType: "external",
       },
@@ -55,7 +58,7 @@ export function pageResources(
   }
 
   resources.js.push({
-    src: joinSegments(baseDir, "postscript.js"),
+    src: joinSegments(baseDir, "postscript.js") + "?v=" + BUILD_VERSION,
     loadTime: "afterDOMReady",
     moduleType: "module",
     contentType: "external",
