@@ -11,9 +11,9 @@ Input: one or more finished notes from `travel-research`, each with its name, ty
 
 One file per note, trips included; never split a trip into files per stop.
 
-- `bucketlist/content/<Continent>/<Country>/<Name>.md`
-- Country `Multiple` (a multi-country trip, or a place like Patagonia that spans a border): `bucketlist/content/<Continent>/<Name>.md`
-- A trip that spans continents goes under the continent where most of it happens.
+- Trips (`type: trip`): `bucketlist/content/Trips/<Name>.md`, whatever continent they're on. Their `continent` and `country` frontmatter still say where they are.
+- Single places: `bucketlist/content/<Continent>/<Country>/<Name>.md`
+- A single place that spans a border (Patagonia, say): `bucketlist/content/<Continent>/<Name>.md`
 - File names: write `and`, not `&` (`Savannah and Tybee Island.md`); the `title` can keep the `&`. An `&` in a file name makes an ugly URL.
 - First note on a continent: also create `bucketlist/content/<Continent>/index.md` (frontmatter `title: <Continent>` only).
 

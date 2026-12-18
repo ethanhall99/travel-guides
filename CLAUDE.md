@@ -5,7 +5,7 @@ Published at https://ethanhall99.github.io/travel-guides/ by `.github/workflows/
 - `index.html`: landing page. It deliberately links to nothing; everything else is shared only by URL.
 - `YYYYMM-place.html`: single-page trip guides, made with the `trip-guide` skill.
 - `bucketlist/`: the bucket list, a Quartz site (Obsidian-style: explorer, backlinks, graph, search) served at `/bucketlist/`.
-  - `bucketlist/content/`: the notes, as `<Continent>/<Country>/<Place>.md`, plus `inbox.md` (append-only log of ideas). One note per idea: a multi-stop trip is a single `type: trip` note with a section per stop.
+  - `bucketlist/content/`: the notes, as `<Continent>/<Country>/<Place>.md` for places to scout and `Trips/<Trip>.md` for planned trips (`Trips/Completed Trips/` once done), plus `inbox.md` (append-only log of ideas). One note per idea: a multi-stop trip is a single `type: trip` note with a section per stop.
   - Everything else in `bucketlist/` is Quartz itself; edit only `quartz.config.ts` and `quartz.layout.ts`.
   - Preview locally: `cd bucketlist && npx quartz build --serve`.
 - `scripts/`: Mac launchers that start a Remote Control session in this repo. Not published.

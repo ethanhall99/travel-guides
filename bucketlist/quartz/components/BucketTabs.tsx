@@ -1,5 +1,5 @@
 // Home page tabs: "By continent" (continents and their countries, from the folder layout)
-// and "By trip" (every note with `type: trip`). Built from the notes, so it never needs editing.
+// and "By trip" (every note with `type: trip`, kept in Trips/; Completed Trips are left out). Built from the notes, so it never needs editing.
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { FullSlug, resolveRelative } from "../util/path"
 import style from "./styles/bucketTabs.scss"
@@ -19,6 +19,17 @@ export default (() => {
     for (const f of allFiles) {
       const parts = (f.relativePath ?? "").split("/")
       const slugParts = (f.slug ?? "").split("/")
+      if (f.frontmatter?.type === "trip" && parts[1] !== "Completed Trips") {
+        trips.push({
+          title: (f.frontmatter?.title as string) ?? parts[parts.length - 1],
+          desc: (f.frontmatter?.description as string) ?? "",
+          slug: f.slug!,
+          where:
+            f.frontmatter?.country && f.frontmatter.country !== "Multiple"
+              ? (f.frontmatter.country as string)
+              : ((f.frontmatter?.continent as string) ?? ""),
+        })
+      }
       if (parts.length < 2 || SKIP.has(parts[0]) || parts[parts.length - 1] === "index.md") continue
       const c =
         continents.get(parts[0]) ??
@@ -31,14 +42,6 @@ export default (() => {
         const country = c.countries.get(k) ?? { name: k, slug: slugParts.slice(0, 2).join("/") + "/", count: 0 }
         country.count++
         c.countries.set(k, country)
-      }
-      if (f.frontmatter?.type === "trip") {
-        trips.push({
-          title: (f.frontmatter?.title as string) ?? parts[parts.length - 1],
-          desc: (f.frontmatter?.description as string) ?? "",
-          slug: f.slug!,
-          where: parts.length >= 3 ? `${parts[1]}` : parts[0],
-        })
       }
     }
 
