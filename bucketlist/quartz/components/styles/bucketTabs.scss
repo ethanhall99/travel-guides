@@ -1,0 +1,68 @@
+.bucket-tabs {
+  margin: 1.5rem 0 1rem;
+
+  & > input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  & > label {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    margin-right: 0.25rem;
+    border-bottom: 2px solid transparent;
+    color: var(--gray);
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+      color: var(--darkgray);
+    }
+  }
+
+  & > input:checked + label {
+    color: var(--secondary);
+    border-bottom-color: var(--secondary);
+  }
+
+  & > input:focus-visible + label {
+    outline: 2px solid var(--tertiary);
+  }
+
+  .bucket-panel {
+    display: none;
+    border-top: 1px solid var(--lightgray);
+    padding-top: 0.5rem;
+  }
+
+  #bucket-tab-continent:checked ~ .bucket-panel-continent,
+  #bucket-tab-trip:checked ~ .bucket-panel-trip {
+    display: block;
+  }
+
+  .bucket-panel-continent > ul > li {
+    font-weight: 600;
+    margin-top: 0.5rem;
+
+    & ul {
+      font-weight: 400;
+    }
+  }
+
+  .bucket-panel-trip > ul > li {
+    margin-top: 0.6rem;
+  }
+
+  .bucket-count {
+    color: var(--gray);
+    font-size: 0.85em;
+    font-weight: 400;
+  }
+
+  .bucket-desc {
+    color: var(--darkgray);
+    font-size: 0.9em;
+  }
+}

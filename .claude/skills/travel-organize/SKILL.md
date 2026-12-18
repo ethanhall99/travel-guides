@@ -14,9 +14,10 @@ One file per note, trips included; never split a trip into files per stop.
 - `bucketlist/content/<Continent>/<Country>/<Name>.md`
 - Country `Multiple` (a multi-country trip, or a place like Patagonia that spans a border): `bucketlist/content/<Continent>/<Name>.md`
 - A trip that spans continents goes under the continent where most of it happens.
-- First note on a continent: also create `bucketlist/content/<Continent>/index.md` (frontmatter `title: <Continent>` only) and add `- [[<Continent>/index|<Continent>]]` to the "By continent" list in `bucketlist/content/index.md`.
+- File names: write `and`, not `&` (`Savannah and Tybee Island.md`); the `title` can keep the `&`. An `&` in a file name makes an ugly URL.
+- First note on a continent: also create `bucketlist/content/<Continent>/index.md` (frontmatter `title: <Continent>` only).
 
-Folder pages and the `trip` tag page list notes automatically; don't keep hand-written lists of places.
+The home page tabs (by continent and country, and by trip), the folder pages and the `trip` tag page are all built from the notes; don't keep hand-written lists of places.
 
 ## Existing notes: append only
 

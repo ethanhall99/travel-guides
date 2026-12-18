@@ -70,7 +70,7 @@ If the push is rejected, run `git pull --rebase`. Resolve conflicts in `inbox.md
 
 ## 8. Report
 
-List the new or updated notes with their live links, which are ready about 2 minutes after the push. The URL is the file path under `content/` with spaces as hyphens and no `.md`:
+List the new or updated notes with their live links, which are ready about 2 minutes after the push. The URL is the file path under `content/` with spaces as hyphens and no `.md` (check `bucketlist/public/` after the build if unsure):
 `https://ethanhall99.github.io/travel-guides/bucketlist/Asia/Japan/Japan-Spring-Trip`
 
 Mention anything that failed or that you weren't sure about.
