@@ -39,7 +39,7 @@ No searches and no planning, just a check that you've understood the request:
 3. **No restaurant names.** Describe dishes, cuisines, and food traditions instead.
 4. **Never omit, always inform.** Include famous and touristy things, and flag crowds, prices, or tourist-trap dynamics neutrally with *Good to know:* notes.
 5. **Be specific.** Every bullet names a real place, dish, trail, or museum. Banned filler: "vibrant", "bustling", "hidden gem", "something for everyone", "rich history", "explore the charming streets", "a must-see". If a bullet would fit anywhere, rewrite it or cut it.
-6. **Keep it skimmable.** Target 700–1,000 words (trips can run longer). Bullets of 1–2 lines, with the name bolded first.
+6. **Draft for coverage, then cut.** The first-pass draft can run to about 1,500 words (trips 500 per destination): gather the strongest options so there is something to choose from. Length is enforced afterwards by the `fluff-cutter` agent (see "Cut the draft"), which brings the body to 1000 words or fewer (trips 350 per destination).
 7. **Mid-range lodging only**, in USD.
 8. **No meta prose.** Nothing about where the idea came from, which skill ran, or what the note contains. The only line about why is the user's own reasons.
 9. **Only real links.** Include only URLs you actually found while searching.
@@ -98,7 +98,7 @@ Shared sections (all types):
 (3–5 total, mixing the signature item with taste-matched picks)
 
 ## Quick take
-2–3 sentences: what the place feels like, and why this couple would (or wouldn't) love it.
+2 sentences: what the place feels like, and why this couple would (or wouldn't) love it.
 
 ## Best time to go
 - **Best:** [months] because [weather, light, crowds]
@@ -111,12 +111,12 @@ Shared sections (all types):
 - **Getting in:** nearest major airport(s) or rail hub, plus the transfer time
 - **Pairs well with:**
   - **[Nearby place]** ([travel time] by [mode]): why it pairs well
-  - (3–5 pairings, crossing borders when it makes sense, mixing similar places with contrasting ones)
+  - (3–4 pairings, crossing borders when it makes sense, mixing similar places with contrasting ones)
 
 <type sections, below>
 
 ## Local flavors
-- **[Dish / cuisine / tradition]**: what it is and why it matters locally (3–6). No restaurant names.
+- **[Dish / cuisine / tradition]**: what it is, in one line (3–5). No restaurant names.
 - **Drinks:** [only if a drink culture defines the place, 1–2 lines]
 
 ## Good to know
@@ -138,7 +138,7 @@ Type sections go between "Build a trip around it" and "Local flavors":
 - **[Neighborhood]**: its character and what you'd do there (3–4, weighted toward where locals spend time; include the touristy core with a note)
 
 ## Sights, history & museums
-- **[Sight or museum]**: what it is and why. Museums must be well regarded or place-defining. (4–6)
+- **[Sight or museum]**: what it is and why. Museums must be well regarded or place-defining. (3–5)
 
 ## Outdoors nearby
 - **[Viewpoint / park / water outing / nature day trip]**: one line each (2–3)
@@ -147,7 +147,7 @@ Type sections go between "Build a trip around it" and "Local flavors":
 **Nature**
 ```markdown
 ## Hikes
-- **[Hike]** *(strenuous | moderate | easy, distance, elevation gain, time)*: highlights. *Good to know:* [permits, exposure]. (4–6, spanning difficulty levels; include the big one in hiking-famous places)
+- **[Hike]** *(strenuous | moderate | easy, distance, elevation gain, time)*: highlights. *Good to know:* [permits, exposure]. (3–5, spanning difficulty levels; include the big one in hiking-famous places)
 
 ## Quiet & scenic
 - **[Viewpoint / drive / lake / wildlife spot]**: why it's worth the time (2–4)
@@ -189,10 +189,16 @@ Type sections go between "Build a trip around it" and "Local flavors":
 - [ ] "Pairs well with" has 3–5 entries with travel times.
 - [ ] Museums listed are notable, not gimmicky.
 - [ ] Frontmatter is complete, with `guide_version: 2`.
-- [ ] About 700–1,000 words.
+- [ ] The draft went through `fluff-cutter`, or is marked as an uncut draft for the caller (see below).
 
 If research fails (nothing reliable found, or the place is ambiguous), return the reason instead of a note.
 
+## Cut the draft
+
+Once the draft passes the checks above, hand it to the `fluff-cutter` agent (`.claude/agents/fluff-cutter.md`) with the full draft text, and return what it gives back as the finished note.
+
+If you can't start agents (for example, you are yourself running as a subagent), return the draft with the first line `<!-- uncut draft -->` above the frontmatter. The caller must then run `fluff-cutter` on it, and remove that line, before passing the note on.
+
 ## Next step
 
-Pass the finished note to `travel-organize-v2`.
+Pass the cut note to `travel-organize-v2`.
