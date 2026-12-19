@@ -1,0 +1,52 @@
+@use "../../styles/variables.scss" as *;
+
+
+.version-toggle {
+  display: flex;
+  flex-shrink: 0;
+  align-self: center;
+  border: 1px solid var(--lightgray);
+  border-radius: 999px;
+  padding: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+
+  & > a,
+  & > span {
+    padding: 0.3rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  & > a {
+    color: var(--gray);
+    background: none;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--darkgray);
+    }
+  }
+
+  & > .active {
+    color: var(--light);
+    background: var(--secondary);
+  }
+}
+
+// Desktop: in the search row. Phone: above the breadcrumbs (MobileOnly/DesktopOnly in quartz.layout.ts).
+.version-toggle.mobile-only {
+  display: none;
+  width: fit-content;
+  margin-bottom: 0.75rem;
+}
+
+@media all and ($mobile) {
+  .version-toggle.mobile-only {
+    display: flex;
+  }
+  // Drop the empty slot the hidden desktop copy leaves in the header row.
+  .flex-component > div:has(> .version-toggle.desktop-only) {
+    display: none !important;
+  }
+}

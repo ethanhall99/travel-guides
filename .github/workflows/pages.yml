@@ -36,6 +36,8 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx quartz build -o ../_site/bucketlist
+          # v2 notes: a second site at /bucketlist/v2/, linked by the v1/v2 toggle. Must run after v1, which empties its output folder.
+          npx quartz build -d content-v2 -o ../_site/bucketlist/v2
       - name: Add landing page and trip guides
         run: |
           rsync -a --exclude '.*' --exclude '*.md' --exclude bucketlist --exclude scripts --exclude _site ./ _site/

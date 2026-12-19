@@ -11,7 +11,7 @@ import path from "path"
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 function readGuides(baseUrl: string) {
   const root = path.resolve(process.cwd(), "..")
-  const site = "https://" + baseUrl.replace(/\/[^/]*$/, "") + "/"
+  const site = "https://" + baseUrl.replace(/\/bucketlist(\/.*)?$/, "") + "/"
   return fs
     .readdirSync(root)
     .filter((f) => /^\d{6}-.+\.html$/.test(f))

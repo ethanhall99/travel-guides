@@ -1,6 +1,9 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 
+// `npx quartz build -d content-v2` builds the v2 notes as a second site, served at /bucketlist/v2/.
+const v2 = process.argv.some((a) => /(^|[\/=])content-v2\/?$/.test(a))
+
 /**
  * Quartz 4 Configuration
  *
@@ -14,7 +17,7 @@ const config: QuartzConfig = {
     enablePopovers: true,
     analytics: null,
     locale: "en-US",
-    baseUrl: "ethanhall99.github.io/travel-guides/bucketlist",
+    baseUrl: "ethanhall99.github.io/travel-guides/bucketlist" + (v2 ? "/v2" : ""),
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "modified",
     theme: {
