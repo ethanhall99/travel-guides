@@ -1,16 +1,25 @@
 @use "../../styles/variables.scss" as *;
 
-
+// Pinned to the window's top-right corner on every page, so it stays put while scrolling.
 .version-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1.5rem;
+  z-index: 20; // above the phone's sticky header bar (z-index 10)
   display: flex;
-  flex-shrink: 0;
-  align-self: center;
   border: 1px solid var(--lightgray);
   border-radius: 999px;
   padding: 2px;
+  background: var(--light);
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1;
+
+  @media all and ($mobile) {
+    // In the gap above the bar's title and icons.
+    top: 0.4rem;
+    right: 0.75rem;
+  }
 
   & > a,
   & > span {
@@ -34,19 +43,14 @@
   }
 }
 
-// Desktop: in the search row. Phone: above the breadcrumbs (MobileOnly/DesktopOnly in quartz.layout.ts).
-.version-toggle.mobile-only {
-  display: none;
-  width: fit-content;
-  margin-bottom: 0.75rem;
+@media all and ($mobile) {
+  // Room for the pill above the phone bar's title and icons.
+  body .page > #quartz-body .sidebar.left:has(.explorer) { // beats explorer.scss's padding
+    padding-top: 2.5rem;
+  }
 }
 
-@media all and ($mobile) {
-  .version-toggle.mobile-only {
-    display: flex;
-  }
-  // Drop the empty slot the hidden desktop copy leaves in the header row.
-  .flex-component > div:has(> .version-toggle.desktop-only) {
-    display: none !important;
-  }
+// The header holds only the pinned toggle, so it shouldn't take up room in the page.
+header:has(> .version-toggle:only-child) {
+  margin: 0;
 }

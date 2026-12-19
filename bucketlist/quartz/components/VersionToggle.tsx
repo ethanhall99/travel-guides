@@ -43,15 +43,13 @@ function counterpart(here: FullSlug, slugs: Set<string>): FullSlug {
   const parts = here.split("/")
   if (parts[parts.length - 1] === "index") parts.pop()
   // A v1 folder's "<Name> v2" side-by-side note matches plain "<Name>".
-  for (const s of [parts.join("/"), parts.join("/").replace(/-v2$/, "")]) {
-    if (s && slugs.has(s)) return s as FullSlug
-  }
-  while (parts.length > 0) {
-    parts.pop()
+  else for (const s of [here, here.replace(/-v2$/, "")]) if (slugs.has(s)) return s as FullSlug
+  for (;;) {
     const folder = [...parts, "index"].join("/")
     if (slugs.has(folder)) return folder as FullSlug
+    if (parts.length === 0) return "index" as FullSlug
+    parts.pop()
   }
-  return "index" as FullSlug
 }
 
 export default (() => {
