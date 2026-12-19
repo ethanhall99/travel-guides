@@ -5,7 +5,7 @@ description: Research one bucket-list note (a city, nature spot, event, or multi
 
 # Travel Research v2
 
-Research one note and return it complete (frontmatter and body), ready for `travel-organize-v2`. Unlike v1, the note is written for **one specific traveler**: read [TASTE-PROFILE.md](TASTE-PROFILE.md) first, every time. This skill writes no files, so it is safe to run in parallel subagents.
+Research one note and return it complete (frontmatter and body), ready for `travel-organize-v2`. Unlike v1, the note is written for **one specific traveler**: read [TASTE-PROFILE.md](TASTE-PROFILE.md) and [PLACES-VISITED.md](PLACES-VISITED.md) first, every time. This skill writes no files, so it is safe to run in parallel subagents.
 
 ## Inputs
 
@@ -186,7 +186,7 @@ Type sections go between "Build a trip around it" and "Local flavors":
 - [ ] Touristy items are included and flagged, not omitted.
 - [ ] Every bullet is specific, with no banned filler.
 - [ ] Hikes span difficulty levels (nature), or neighborhoods have a local feel (city).
-- [ ] "Pairs well with" has 3–5 entries with travel times.
+- [ ] "Pairs well with" has 3–5 entries with travel times, favoring places not in PLACES-VISITED.md and marking any visited ones.
 - [ ] Museums listed are notable, not gimmicky.
 - [ ] Frontmatter is complete, with `guide_version: 2`.
 - [ ] The draft went through `fluff-cutter`, or is marked as an uncut draft for the caller (see below).
